@@ -1,0 +1,33 @@
+# Copy to terraform.tfvars (gitignored) and fill in for your own deployment.
+# These name the operator rather than the infrastructure, which is why they
+# are inputs instead of literals: the repo describes the system, your tfvars
+# says whose it is.
+
+dashboard_domain = "jobs.example.com"      # IAP-fronted alias for the dashboard
+resume_domain    = "resume.example.com"    # public host for resume share links
+
+# Everyone allowed through IAP to the dashboard. Each must also be an OAuth
+# consent-screen test user while that screen is in Testing mode.
+dashboard_iap_members = [
+  "user:you@example.com",
+]
+
+digest_email_to = "you@example.com" # "" skips the weekly digest email
+
+# From the Discord developer portal (app) and the server (channel ids, via
+# Developer Mode -> Copy ID). The bot TOKEN is not here: it lives in Secret
+# Manager as discord-bot-token. "" on a channel id disables that feature.
+discord = {
+  app_id     = "000000000000000000"
+  public_key = "0000000000000000000000000000000000000000000000000000000000000000"
+  channel_map = {
+    greenhouse = "000000000000000000"
+    ashby      = "000000000000000000"
+    lever      = "000000000000000000"
+    workday    = "000000000000000000"
+  }
+  ingest_channel_id     = "000000000000000000"
+  alerts_channel_id     = "000000000000000000"
+  alert_mention_user_id = "000000000000000000"
+  digest_channel_id     = "000000000000000000"
+}

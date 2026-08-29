@@ -1,0 +1,18 @@
+# Terraform working directory and state
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Variable files may contain secrets
+*.tfvars
+*.tfvars.json
+
+# Crash logs and plan files
+crash.log
+crash.*.log
+*.tfplan
+
+# NOTE: .terraform.lock.hcl is intentionally tracked — do not ignore it.
+
+tfplan
+*.tfplan
