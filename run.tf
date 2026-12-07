@@ -203,16 +203,9 @@ resource "google_cloud_run_v2_service" "sower_api" {
           }
         }
       }
-      env {
-        # Completes the calendar-sync gate (client id + secret + this).
-        name = "GOOGLE_CALENDAR_REFRESH_TOKEN"
-        value_source {
-          secret_key_ref {
-            secret  = data.google_secret_manager_secret.google_calendar_refresh_token.secret_id
-            version = "latest"
-          }
-        }
-      }
+      # Calendar event creation is disabled: omit GOOGLE_CALENDAR_REFRESH_TOKEN
+      # so both deadline and follow-up syncs stay dormant. Gmail keeps its own
+      # refresh token, and the calendar secret remains available for opt-in.
       env {
         # Job-notes scratchpad mirror: the api writes
         # private/jobs/<company>/<role>/scratchpad.md to DIodide/portfolio
